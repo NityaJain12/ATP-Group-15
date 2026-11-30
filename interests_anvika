@@ -1,5 +1,5 @@
 # This file compares the interests of two people using sets to evaluate their compatibility.
-# Interest score = number of shared interests / number of total unique interests
+# Interest score = (number of shared interests) / (number of total unique interests)
 #
 # Example
 # {hiking, chess, movies} and {hiking, chess, ccoking, music}
@@ -26,17 +26,28 @@ person_set = clean_interest(person["interests"])
 other_set = clean_interests(other["interests"])
 return person_set.intersection(other_set)
 
-def combined_interests(person, other)
-""" Return the set of all different/distinct interests that the people have. (union)"""
+def combined_interests(person, other):
+""" Return the set of all different interests that the people have. (union)"""
 person_set = clean_interests(person["interests"])
 other_set = clean_interests(other["interests"])
 return person_set.union(other_set)
 
-def interest_score(person, other)
+def interest_score(person, other):
 """ Return interest_score = shared/combined """
 shared = shared_interests(person, other)
 combined = combined_interests(person, other)
-return shared/combined
+if len(combined) == 0
+return 0
+return len(shared)/len(combined)
+
+def describe_interests(person, other):
+""" Return the shared interests"""
+shared = shared_interests(person, other)
+combined = combined_interests(person, other)
+if len(shared) == 0
+return "no shared interests"
+shared_words = sorted(shared)
+return ", ".join(shared_words) + " (" + str(len(shared)) + " of " + str(len(combined)) + ") "
 
 
 
