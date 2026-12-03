@@ -1,32 +1,92 @@
-import profiles
-def check(test_name, expected, actual):
-    """Print PASS or FAIL for one test, and return True if it passed."""
-    if expected == actual:
-        print("PASS  " + test_name)
-        return True
-    print("FAIL  " + test_name)
-    print("        expected: " + str(expected))
-    print("        actual:   " + str(actual))
-    return False
+# profiles.py
+# MEMBER 1 - Profile Data and Profile Validation
+# This file does two jobs:
+#   1. It stores the fictional profiles (a list of dictionaries for each group).
+#   2. It checks that every profile is complete and sensible before we use it.
+# All people below are made up. Everyone is 18 or older.
+# The allowed values. A profile must use one of these.
+# Every profile must have all of these keys.
 
-def sample_profile():
-    """Return a brand-new valid profile that each test can change."""
-    return {
-        "id": "T1",
-        "name": "Test Person",
-        "age": 25,
+REQUIRED_FIELDS = [
+    "id",
+    "name",
+    "age",
+    "category",
+    "preferred_categories",
+    "min_age",
+    "max_age",
+    "interests",
+    "goal",
+    "communication",
+    "lifestyle",
+    "active",
+]
+
+# Profile categories are neutral labels (C1 to C4).
+# Each user says which category they belong to and which ones they are open to.
+CATEGORIES = ["C1", "C2", "C3", "C4"]
+
+GOAL_OPTIONS = ["casual", "long-term", "open to anything"]
+COMMUNICATION_OPTIONS = ["text", "call", "mix"]
+LIFESTYLE_OPTIONS = ["early bird", "night owl", "flexible"]
+
+# The fictional profiles
+# Group A people get recommendations. Group B people are the candidates.
+
+GROUP_A = [
+    {
+        "id": "A1",
+        "name": "Aarav",
+        "age": 24,
         "category": "C1",
         "preferred_categories": ["C2"],
         "min_age": 21,
-        "max_age": 30,
-        "interests": ["music", "travel"],
+        "max_age": 28,
+        "interests": ["hiking", "chess", "jazz"],
         "goal": "long-term",
         "communication": "text",
-        "lifestyle": "flexible",
+        "lifestyle": "early bird",
         "active": True,
-    }
-print("Testing profiles.py")
-print("-------------------")
-results = []
-
-# --- The real data ---
+    },
+    {
+        "id": "A2",
+        "name": "Diya",
+        "age": 22,
+        "category": "C2",
+        "preferred_categories": ["C1", "C3"],
+        "min_age": 20,
+        "max_age": 27,
+        "interests": ["reading", "travel", "photography", "cooking"],
+        "goal": "long-term",
+        "communication": "call",
+        "lifestyle": "night owl",
+        "active": True,
+ },
+    {
+        "id": "A3",
+        "name": "Kabir",
+        "age": 27,
+        "category": "C3",
+        "preferred_categories": ["C2", "C4"],
+        "min_age": 24,
+        "max_age": 32,
+        "interests": ["football", "gaming", "movies"],
+        "goal": "casual",
+        "communication": "mix",
+        "lifestyle": "night owl",
+        "active": True,
+    },
+    {
+        "id": "A4",
+        "name": "Meera",
+        "age": 30,
+        "category": "C4",
+        "preferred_categories": ["C3"],
+        "min_age": 26,
+        "max_age": 35,
+        "interests": ["yoga", "painting", "gardening", "reading"],
+        "goal": "open to anything",
+        "communication": "call",
+        "lifestyle": "early bird",
+        "active": True,
+    },
