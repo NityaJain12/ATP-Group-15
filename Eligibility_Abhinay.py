@@ -24,8 +24,8 @@ def ages_match(person, other):
 
 def categories_match(person, other):
   """ Return True if each person is open to the other person's category."""
-  person_accepts_other = other["Category"] in person["preferred_categories"]
-  other_accepts_person = person["Category"] in other["preferred_categories"]
+  person_accepts_other = other["category"] in person["preferred_categories"]
+  other_accepts_person = person["category"] in other["preferred_categories"]
   return person_accepts_other and other_accepts_person
 
 
@@ -41,13 +41,14 @@ def eligibility_reason(person, other):
     return "not active"
   if not ages_match(person, other):
     return "age preferences do not match"
-  if not categories_match(person, candidates):
+  if not categories_match(person, other):
+    return "category preferences do not match"
   return ""
 
 def find_eligible_candidates(person, candidates):
-  """Compare one person with every candidate. Returnonly the eligible candidates."""
+  """Compare one person with every candidate. Return only the eligible candidates."""
   eligible = []
   for candidate in candidates:
-    if eligiblity_reason(person, candidate) == "":
+    if eligibility_reason(person, candidate) == "":
       eligible.append(candidate)
   return eligible
