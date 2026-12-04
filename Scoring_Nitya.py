@@ -39,5 +39,32 @@ score = (INTEREST_WEIGHT * interest_part
          + LIFESTYLE WEIGHT * lifestyle part)
 return round(score, 1)
 
+def passes_minimum(score):
+  """Return True if the score reaches the minimum (60 or more)"""
+  return score >= MINIMUM_SCORE
 
- 
+
+def score_breakdown(person, other):
+  """Return a few lines of text that show how the score was worked out"""
+  interest_part = interests.interest_score(person, other)
+  goal_part = match_score(person["goal"], other["goal"])
+  communication_part = match_score(person["communication"], other["communication"])
+  lifestyle_part = match_score(person["lifestyle"], other["lifestyle"])
+  
+  lines = ""
+  lines = lines + "Interests:   " + str(round(interest_part, 2)) + " x " + 
+str(INTEREST_WEIGHT)
+  lines = lines + " = " + str(round(INTEREST_WEIGHT * interest_part, 1))
+  lines = lines + "   [" + interests.describe_interests(person, other) + "]\n"
+  lines = lines + "  Goal:          " + str(goal_part) + " x " + str(GOAL_WEIGHT)
+  lines = lines + " = " + str(GOAL_WEIGHT * goal_part)
+  lines = lines + "   [" + person["goal"] + " / " + other["goal"] + "]\n"
+  lines = lines + "  Communication: " + str(communication_part) + " x " +
+str(COMMUNICATION_WEIGHT)
+  lines = lines + " = " + str(COMMUNICATION_WEIGHT * communication_part)
+  lines = lines + "   [" + person["communication"] + " / " + other["communication"] + "]\n"
+  lines = lines + "  Lifestyle:     " + str(lifestyle_part) + " x " + str(LIFESTYLE_WEIGHT)
+  lines = lines + " = " + str(LIFESTYLE_WEIGHT * lifestyle_part)
+  lines = lines + "   [" + person["lifestyle"] + " / " + other["lifestyle"] + "]\n"
+  lines = lines + "  Total score:   " + str(compatibility_score(person, other))
+  return lines
