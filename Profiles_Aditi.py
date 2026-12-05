@@ -251,4 +251,31 @@ GROUP_B = [
 ]
 
 # Validation functions
+def find_missing_fields(profile):
+    """Return a list of the required keys that this profile does not have."""
+    missing = []
+    for field in REQUIRED_FIELDS:
+        if field not in profile:
+            missing.append(field)
+    return missing
 
+
+def check_ages(profile):
+    """Return a list of problems with the age numbers (empty list = no problems)."""
+    problems = []
+    age = profile["age"]
+    min_age = profile["min_age"]
+    max_age = profile["max_age"]
+
+    # The three ages must be whole numbers, otherwise we cannot compare them.
+    if type(age) != int or type(min_age) != int or type(max_age) != int:
+        problems.append("ages must be whole numbers")
+        return problems
+
+    if age < 18:
+        problems.append("user must be 18 or older")
+    if min_age < 18:
+        problems.append("minimum preferred age must be 18 or more")
+    if min_age > max_age:
+        problems.append("minimum preferred age is bigger than maximum preferred age")
+    return problems
