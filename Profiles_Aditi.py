@@ -279,3 +279,44 @@ def check_ages(profile):
     if min_age > max_age:
         problems.append("minimum preferred age is bigger than maximum preferred age")
     return problems
+def check_options(profile):
+    """Return a list of problems with the chosen options (empty list = no problems)."""
+    problems = []
+
+    if profile["category"] not in CATEGORIES:
+        problems.append("unknown category " + str(profile["category"]))
+
+    if len(profile["preferred_categories"]) == 0:
+        problems.append("no preferred categories given")
+    for category in profile["preferred_categories"]:
+        if category not in CATEGORIES:
+            problems.append("unknown preferred category " + str(category))
+
+    if profile["goal"] not in GOAL_OPTIONS:
+        problems.append("unknown relationship goal " + str(profile["goal"]))
+    if profile["communication"] not in COMMUNICATION_OPTIONS:
+        problems.append("unknown communication preference " + str(profile["communication"]))
+    if profile["lifestyle"] not in LIFESTYLE_OPTIONS:
+        problems.append("unknown lifestyle preference " + str(profile["lifestyle"]))
+
+    # Interests must be a list (it may be empty).
+    if type(profile["interests"]) != list:
+        problems.append("interests must be a list")
+
+    # Active status must be exactly True or False.
+    if type(profile["active"]) != bool:
+        problems.append("active status must be True or False")
+    return problems
+    def profile_problems(profile):
+    """Return every problem found in one profile. An empty list means it is valid."""
+    missing = find_missing_fields(profile)
+    # If keys are missing we stop here, because the other checks need those keys.
+    if len(missing) > 0:
+        return ["missing " + ", ".join(missing)]
+
+    problems = []
+    if profile["name"].strip() == "":
+        problems.append("name is blank")
+    problems = problems + check_ages(profile)
+    problems = problems + check_options(profile)
+    return problems
