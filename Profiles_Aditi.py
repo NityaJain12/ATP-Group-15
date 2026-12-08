@@ -35,7 +35,7 @@ LIFESTYLE_OPTIONS = ["early bird", "night owl", "flexible"]
 GROUP_A = [
     {
         "id": "A1",
-        "name": "Aarav",
+        "name": "Tejas",
         "age": 24,
         "category": "C1",
         "preferred_categories": ["C2"],
@@ -121,7 +121,7 @@ GROUP_A = [
 GROUP_B = [
     {
         "id": "B1",
-        "name": "Ishaan",
+        "name": "Ahaan",
         "age": 25,
         "category": "C1",
         "preferred_categories": ["C2"],
@@ -235,7 +235,7 @@ GROUP_B = [
     },
     {
         "id": "B9",
-        "name": "Dev",
+        "name": "Aryan",
         "age": 31,
         "category": "C3",
         "preferred_categories": ["C4"],
