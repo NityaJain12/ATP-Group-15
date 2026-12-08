@@ -1,0 +1,18 @@
+import recommendations
+
+
+def check(test_name, expected, actual):
+    """Print PASS or FAIL for one test, and return True if it passed."""
+    if expected == actual:
+        print("PASS  " + test_name)
+        return True
+    print("FAIL  " + test_name)
+    print("        expected: " + str(expected))
+    print("        actual:   " + str(actual))
+    return False
+
+
+def make_rec(rec_id, name, score):
+    """Return one recommendation dictionary."""
+    return {"id": rec_id, "name": name, "score": score}
+
