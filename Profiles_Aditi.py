@@ -1,5 +1,4 @@
 # profiles.py
-# MEMBER 1 - Profile Data and Profile Validation
 # This file does two jobs:
 #   1. It stores the fictional profiles (a list of dictionaries for each group).
 #   2. It checks that every profile is complete and sensible before we use it.
