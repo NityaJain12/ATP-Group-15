@@ -320,3 +320,25 @@ def check_options(profile):
     problems = problems + check_ages(profile)
     problems = problems + check_options(profile)
     return problems
+def keep_valid_profiles(profile_list):
+    """Return a new list with only the valid profiles. Print why others are skipped."""
+    valid = []
+    seen_ids = set()  # IDs we have already accepted, to catch duplicates
+
+    for profile in profile_list:
+        problems = profile_problems(profile)
+
+        # Only check for a duplicate ID if the profile is otherwise fine.
+        if len(problems) == 0 and profile["id"] in seen_ids:
+            problems.append("duplicate ID")
+
+        if len(problems) == 0:
+            valid.append(profile)
+            seen_ids.add(profile["id"])
+        else:
+            label = "(no ID)"
+            if "id" in profile:
+                label = str(profile["id"])
+            print("Skipped profile " + label + ": " + "; ".join(problems))
+
+    return valid
