@@ -16,3 +16,14 @@ def make_rec(rec_id, name, score):
     """Return one recommendation dictionary."""
     return {"id": rec_id, "name": name, "score": score}
 
+def ids_of(rec_list):
+    """Return a list of just the IDs, so results are easy to compare."""
+    ids = []
+    for rec in rec_list:
+        ids.append(rec["id"])
+    return ids
+
+
+print("Testing recommendations.py")
+print("--------------------------")
+results = []
