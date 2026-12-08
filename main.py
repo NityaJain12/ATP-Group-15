@@ -1,17 +1,11 @@
-# main.py
-# SHARED BY ALL FIVE MEMBERS
-#
-# Each function below has one owner who wrote it and explains it.
-# The menu and the demo cases were built together.
-
-import profiles
-import eligibility
-import scoring
-import recommendations
+import Profiles_Aditi
+import Eligibility_Abhinay
+import Scoring_Nitya
+import Recommendations_Aman
 
 
 def show_profiles(title, profile_list):
-    """Aditi. Print every profile in a list, two lines each."""
+    """ Aditi. Print every profile in a list, two lines each."""
     print(title)
     for profile in profile_list:
         status = "active"
@@ -127,7 +121,7 @@ def run_demo_cases(group_a, group_b):
 
 
 def main():
-    """Built together. Check the data, then show the menu until the user types 0."""
+    """Check the data, then show the menu until the user types 0."""
     print("PairUp - a dating compatibility recommendation prototype")
     print("Checking the profiles...")
     group_a = profiles.keep_valid_profiles(profiles.GROUP_A)
