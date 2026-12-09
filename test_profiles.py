@@ -61,3 +61,101 @@ results.append(check("A complete profile has no problems", [], profiles.profile_
 profile = sample_profile()
 del profile["lifestyle"]
 results.append(check("Missing one field is found", ["lifestyle"], profiles.find_missing_fields(profile)))
+
+profile = sample_profile()
+del profile["goal"]
+del profile["lifestyle"]
+results.append(check("Missing two fields are both reported",
+                     ["missing goal, lifestyle"], profiles.profile_problems(profile)))
+
+profile = sample_profile()
+profile["name"] = "   "
+results.append(check("A blank name is a problem", ["name is blank"], profiles.profile_problems(profile)))
+
+# --- Age checks ---
+profile = sample_profile()
+profile["age"] = 17
+results.append(check("Under 18 is rejected", ["user must be 18 or older"], profiles.check_ages(profile)))
+
+profile = sample_profile()
+profile["age"] = 18
+results.append(check("Exactly 18 is accepted", [], profiles.check_ages(profile)))
+
+profile = sample_profile()
+profile["min_age"] = 16
+results.append(check("Preferred minimum age under 18 is rejected",
+                     ["minimum preferred age must be 18 or more"], profiles.check_ages(profile)))
+
+profile = sample_profile()
+profile["min_age"] = 35
+profile["max_age"] = 30
+results.append(check("Minimum preferred age above maximum is rejected",
+                     ["minimum preferred age is bigger than maximum preferred age"],
+                     profiles.check_ages(profile)))
+
+profile = sample_profile()
+profile["age"] = "25"
+results.append(check("Age typed as text is rejected", ["ages must be whole numbers"], profiles.check_ages(profile)))
+
+# --- option checks ---
+profile = sample_profile()
+profile["goal"] = "marriage"
+results.append(check("Unknown relationship goal is rejected",
+                     ["unknown relationship goal marriage"], profiles.check_options(profile)))
+
+profile = sample_profile()
+profile["category"] = "C9"
+results.append(check("Unknown category is rejected", ["unknown category C9"], profiles.check_options(profile)))
+
+profile = sample_profile()
+profile["preferred_categories"] = []
+results.append(check("No preferred categories is rejected",
+                     ["no preferred categories given"], profiles.check_options(profile)))
+
+profile = sample_profile()
+profile["active"] = "yes"
+results.append(check("Active status must be True or False",
+                     ["active status must be True or False"], profiles.check_options(profile)))
+
+profile = sample_profile()
+profile["interests"] = "music, travel"
+results.append(check("Interests written as one string are rejected",
+                     ["interests must be a list"], profiles.check_options(profile)))
+
+profile = sample_profile()
+profile["intersets"] = []
+results.append(check("An empty interests list is allowed", [], profiles.profile_problems(profile)))
+
+# --- keep_valid_profiles ---
+print()
+results.append(check("An empty profile list gives an empty list", [], profiles.keep_valid_profiles([])))
+
+first = sample_profile()
+second = sample_profile() # same ID "T1" as first 
+lept = profiles.keep_valid_profiles([first, second])
+results.append(check("A duplicate ID is skipped", 1, len(kept)))
+
+good = sample_profile()
+bad = sample_profile()
+bad["id"] = "T2"
+bad["age"] = 17
+kept = profiles.keep_valid_profiles([good, bad])
+results.append(check("Only the valid profile is kept", "T1", kept[0]["id"]))
+results.append(check("The invalid profile is not kept", 1, len(kept)))
+
+# --- Summary ---
+passed = 0 
+for result in results:
+    if result:
+        passed = passed + 1 
+print()
+print(str(passed) + " of " + str(len(results)) + " tests passed.")
+                     
+                     
+
+
+                      
+                    
+                      
+
+
