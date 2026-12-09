@@ -2,7 +2,7 @@
 # MEMBER 1 tests profiles.py
 
 
-import profiles
+import Profiles_Aditi as profiles
 
 
 def check(test_name, expected, actual):
@@ -123,7 +123,7 @@ results.append(check("Interests written as one string are rejected",
                      ["interests must be a list"], profiles.check_options(profile)))
 
 profile = sample_profile()
-profile["intersets"] = []
+profile["interests"] = []
 results.append(check("An empty interests list is allowed", [], profiles.profile_problems(profile)))
 
 # --- keep_valid_profiles ---
@@ -132,7 +132,7 @@ results.append(check("An empty profile list gives an empty list", [], profiles.k
 
 first = sample_profile()
 second = sample_profile() # same ID "T1" as first 
-lept = profiles.keep_valid_profiles([first, second])
+kept = profiles.keep_valid_profiles([first, second])
 results.append(check("A duplicate ID is skipped", 1, len(kept)))
 
 good = sample_profile()
@@ -140,8 +140,11 @@ bad = sample_profile()
 bad["id"] = "T2"
 bad["age"] = 17
 kept = profiles.keep_valid_profiles([good, bad])
-results.append(check("Only the valid profile is kept", "T1", kept[0]["id"]))
 results.append(check("The invalid profile is not kept", 1, len(kept)))
+kept_ids = []
+for profile in kept:
+    kept_ids.append(profile["id"])
+results.append(check("Only the valid profile is kept", ["T1"], kept_ids))
 
 # --- Summary ---
 passed = 0 
