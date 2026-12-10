@@ -66,3 +66,36 @@ all_tied = [
     make_rec("B4", "Nikhil", 65.0),
     make_rec("B6", "Priya", 65.0),
 ]
+results.append(check("Three equal scores: top two are the two smallest IDs", ["B4", "B6"],
+                     ids_of(recommendations.top_two(recommendations.sort_by_score(all_tied)))))
+
+# --- Short and empty lists ---
+results.append(check("Sorting an empty list gives an empty list", [], recommendations.sort_by_score([])))
+one = [make_rec("B6", "Priya", 90.0)]
+results.append(check("Sorting a list of one gives the same list", ["B6"],
+                     ids_of(recommendations.sort_by_score(one))))
+results.append(check("Top two of a list of one gives one", 1, len(recommendations.top_two(one))))
+two = [make_rec("B1", "Ishaan", 84.0), make_rec("B3", "Vikram", 76.0)]
+results.append(check("Top two of a list of two gives both", ["B1", "B3"], ids_of(recommendations.top_two(two))))
+results.append(check("EDGE CASE: top two of an empty list gives nothing", [], recommendations.top_two([])))
+
+# --- Formatting ---
+rec = make_rec("B2", "Ananya", 61.0)
+results.append(check("One line of output", "1. Ananya (B2) - score 61.0",
+                     recommendations.format_recommendation(1, rec)))
+
+# --- Summary ---
+passed = 0
+for result in results:
+    if result:
+        passed = passed + 1
+print()
+print(str(passed) + " of " + str(len(results)) + " tests passed.")
+
+# --- Printed output, to check by eye ---
+print()
+print("What the user sees (check by eye):")
+person = {"id": "A2", "name": "Diya"}
+recommendations.show_recommendations(person, recommendations.top_two(sorted_list))
+nobody = {"id": "A5", "name": "Rohan"}
+recommendations.show_recommendations(nobody, [])
