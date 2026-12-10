@@ -1,4 +1,4 @@
-import recommendations_aman
+import recommendations_aman as recommendations
 
 
 def check(test_name, expected, actual):
