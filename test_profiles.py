@@ -131,7 +131,7 @@ print()
 results.append(check("An empty profile list gives an empty list", [], profiles.keep_valid_profiles([])))
 
 first = sample_profile()
-second = sample_profile() # same ID "T1" as first 
+second = sample_profile() # same ID "T1" as first
 kept = profiles.keep_valid_profiles([first, second])
 results.append(check("A duplicate ID is skipped", 1, len(kept)))
 
@@ -147,18 +147,9 @@ for profile in kept:
 results.append(check("Only the valid profile is kept", ["T1"], kept_ids))
 
 # --- Summary ---
-passed = 0 
+passed = 0
 for result in results:
     if result:
-        passed = passed + 1 
+        passed = passed + 1
 print()
 print(str(passed) + " of " + str(len(results)) + " tests passed.")
-                     
-                     
-
-
-                      
-                    
-                      
-
-
