@@ -122,7 +122,7 @@ def run_demo_cases(group_a, group_b):
 
 def main():
     """Check the data, then show the menu until the user types 0."""
-    print("PairUp - a dating compatibility recommendation prototype")
+    print("Dibs - a dating compatibility recommendation prototype")
     print("Checking the profiles...")
     group_a = profiles.keep_valid_profiles(profiles.GROUP_A)
     group_b = profiles.keep_valid_profiles(profiles.GROUP_B)
