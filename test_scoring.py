@@ -1,4 +1,4 @@
-import Scoring_Nitya
+import scoring_nitya
 
 
 def check(test_name, expected, actual):
