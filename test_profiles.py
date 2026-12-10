@@ -1,7 +1,3 @@
-# test_profiles.py
-# MEMBER 1 tests profiles.py
-
-
 import Profiles_Aditi as profiles
 
 
