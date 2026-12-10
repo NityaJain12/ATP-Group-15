@@ -13,7 +13,7 @@ return cleaned
 
 def shared_interests(person, other):
   """ Return the set of interests that both people have. (intersection)"""
-  person_set = clean_interest(person["interests"])
+  person_set = clean_interests(person["interests"])
   other_set = clean_interests(other["interests"])
   return person_set.intersection(other_set)
 
