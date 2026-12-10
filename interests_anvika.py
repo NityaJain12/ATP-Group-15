@@ -5,43 +5,43 @@ def clean_interests(interest_list):
 "Music" and "music" become the same word, blank entries are ignored, and repeaded entries are removed automatically as sets don't have repeated elements."""
 cleaned = set()
 for interest in interest_list:
-word = interest.strip().lower()
-if word != "":
-cleaned.add(word)
+  word = interest.strip().lower()
+  if word != "":
+    cleaned.add(word)
 return cleaned
 
 
 def shared_interests(person, other):
-""" Return the set of interests that both people have. (intersection)"""
-person_set = clean_interest(person["interests"])
-other_set = clean_interests(other["interests"])
-return person_set.intersection(other_set)
+  """ Return the set of interests that both people have. (intersection)"""
+  person_set = clean_interest(person["interests"])
+  other_set = clean_interests(other["interests"])
+  return person_set.intersection(other_set)
 
 
 def combined_interests(person, other):
-""" Return the set of all different interests that the people have. (union)"""
-person_set = clean_interests(person["interests"])
-other_set = clean_interests(other["interests"])
-return person_set.union(other_set)
+  """ Return the set of all different interests that the people have. (union)"""
+  person_set = clean_interests(person["interests"])
+  other_set = clean_interests(other["interests"])
+  return person_set.union(other_set)
 
 
 def interest_score(person, other):
-""" Return interest_score = shared/combined """
-shared = shared_interests(person, other)
-combined = combined_interests(person, other)
-if len(combined) == 0
-return 0
-return len(shared)/len(combined)
+  """ Return interest_score = shared/combined """
+  shared = shared_interests(person, other)
+  combined = combined_interests(person, other)
+  if len(combined) == 0:
+    return 0.0
+  return len(shared)/len(combined)
 
 
 def describe_interests(person, other):
-""" Return the shared interests"""
-shared = shared_interests(person, other)
-combined = combined_interests(person, other)
-if len(shared) == 0
-return "no shared interests"
-shared_words = sorted(shared)
-return ", ".join(shared_words) + " (" + str(len(shared)) + " of " + str(len(combined)) + ") "
+  """ Return the shared interests"""
+  shared = shared_interests(person, other)
+  combined = combined_interests(person, other)
+  if len(shared) == 0:
+    return "no shared interests"
+  shared_words = sorted(shared)
+  return ", ".join(shared_words) + " (" + str(len(shared)) + " of " + str(len(combined)) + ") "
 
 
 
