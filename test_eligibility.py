@@ -1,5 +1,5 @@
-import eligibility
-import profiles
+import eligibility_abhinay
+import profiles_aditi
 
 def check(test_name, expected, actual):
   """Print PASS or FAIL for one test, and return True if it passed"""
