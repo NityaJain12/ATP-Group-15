@@ -1,14 +1,14 @@
 # This file compares the interests of two people using sets to evaluate their compatibility.
 
 def clean_interests(interest_list):
-""" Make the list of interests entered by the user a set of tidy words. 
-"Music" and "music" become the same word, blank entries are ignored, and repeaded entries are removed automatically as sets don't have repeated elements."""
-cleaned = set()
-for interest in interest_list:
-  word = interest.strip().lower()
-  if word != "":
-    cleaned.add(word)
-return cleaned
+  """ Make the list of interests entered by the user a set of tidy words. 
+  "Music" and "music" become the same word, blank entries are ignored, and repeated entries are removed automatically as sets don't have repeated elements."""
+  cleaned = set()
+  for interest in interest_list:
+    word = interest.strip().lower()
+    if word != "":
+      cleaned.add(word)
+  return cleaned
 
 
 def shared_interests(person, other):
