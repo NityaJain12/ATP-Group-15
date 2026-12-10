@@ -1,4 +1,4 @@
-import Profiles_Aditi as profiles
+import profiles_aditi as profiles
 
 
 def check(test_name, expected, actual):
