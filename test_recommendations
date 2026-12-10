@@ -27,3 +27,42 @@ def ids_of(rec_list):
 print("Testing recommendations.py")
 print("--------------------------")
 results = []
+# --- comes_first ---
+high = make_rec("B1", "Ishaan", 84.0)
+low = make_rec("B3", "Vikram", 76.0)
+results.append(check("Higher score comes first", True, recommendations.comes_first(high, low)))
+results.append(check("Lower score does not come first", False, recommendations.comes_first(low, high)))
+
+tie_1 = make_rec("B1", "Ishaan", 70.0)
+tie_2 = make_rec("B2", "Ananya", 70.0)
+results.append(check("Equal scores: smaller ID comes first", True, recommendations.comes_first(tie_1, tie_2)))
+results.append(check("Equal scores: bigger ID does not come first", False,
+                     recommendations.comes_first(tie_2, tie_1)))
+
+# --- NORMAL CASE 2: Diya's four candidates in a mixed-up order ---
+diya_list = [
+    make_rec("B5", "Arjun", 61.0),
+    make_rec("B1", "Ishaan", 84.0),
+    make_rec("B4", "Nikhil", 46.0),
+    make_rec("B3", "Vikram", 76.0),
+]
+sorted_list = recommendations.sort_by_score(diya_list)
+results.append(check("Sorted from highest to lowest score", ["B1", "B3", "B5", "B4"], ids_of(sorted_list)))
+results.append(check("The original list is not changed", ["B5", "B1", "B4", "B3"], ids_of(diya_list)))
+results.append(check("Top two are the two highest, in order", ["B1", "B3"],
+                     ids_of(recommendations.top_two(sorted_list))))
+
+# --- Equal scores ---
+tied_list = [
+    make_rec("B2", "Ananya", 70.0),
+    make_rec("B1", "Ishaan", 70.0),
+    make_rec("B3", "Vikram", 90.0),
+]
+results.append(check("Equal scores are put in ID order", ["B3", "B1", "B2"],
+                     ids_of(recommendations.sort_by_score(tied_list))))
+
+all_tied = [
+    make_rec("B9", "Dev", 65.0),
+    make_rec("B4", "Nikhil", 65.0),
+    make_rec("B6", "Priya", 65.0),
+]
