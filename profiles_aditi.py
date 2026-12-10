@@ -89,7 +89,7 @@ GROUP_A = [
         "lifestyle": "early bird",
         "active": True,
     },
-
+    {
         "id": "A5",
         "name": "Rohan",
         "age": 45,
@@ -306,7 +306,9 @@ def check_options(profile):
     if type(profile["active"]) != bool:
         problems.append("active status must be True or False")
     return problems
-    def profile_problems(profile):
+
+
+def profile_problems(profile):
     """Return every problem found in one profile. An empty list means it is valid."""
     missing = find_missing_fields(profile)
     # If keys are missing we stop here, because the other checks need those keys.
