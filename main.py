@@ -1,7 +1,7 @@
-import profiles_aditi
-import eligibility_abhinay
-import scoring_nitya
-import recommendations_aman
+import profiles_aditi as profiles
+import eligibility_abhinay as eligibility
+import scoring_nitya as scoring
+import recommendations_aman as recommendations
 
 
 def show_profiles(title, profile_list):
