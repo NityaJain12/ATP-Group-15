@@ -28,12 +28,12 @@ print("Testing recommendations.py")
 print("--------------------------")
 results = []
 # --- comes_first ---
-high = make_rec("B1", "Ishaan", 84.0)
+high = make_rec("B1", "Ahaan", 84.0)
 low = make_rec("B3", "Vikram", 76.0)
 results.append(check("Higher score comes first", True, recommendations.comes_first(high, low)))
 results.append(check("Lower score does not come first", False, recommendations.comes_first(low, high)))
 
-tie_1 = make_rec("B1", "Ishaan", 70.0)
+tie_1 = make_rec("B1", "Ahaan", 70.0)
 tie_2 = make_rec("B2", "Ananya", 70.0)
 results.append(check("Equal scores: smaller ID comes first", True, recommendations.comes_first(tie_1, tie_2)))
 results.append(check("Equal scores: bigger ID does not come first", False,
@@ -42,7 +42,7 @@ results.append(check("Equal scores: bigger ID does not come first", False,
 # --- NORMAL CASE 2: Diya's four candidates in a mixed-up order ---
 diya_list = [
     make_rec("B5", "Arjun", 61.0),
-    make_rec("B1", "Ishaan", 84.0),
+    make_rec("B1", "Ahaan", 84.0),
     make_rec("B4", "Nikhil", 46.0),
     make_rec("B3", "Vikram", 76.0),
 ]
@@ -55,14 +55,14 @@ results.append(check("Top two are the two highest, in order", ["B1", "B3"],
 # --- Equal scores ---
 tied_list = [
     make_rec("B2", "Ananya", 70.0),
-    make_rec("B1", "Ishaan", 70.0),
+    make_rec("B1", "Ahaan", 70.0),
     make_rec("B3", "Vikram", 90.0),
 ]
 results.append(check("Equal scores are put in ID order", ["B3", "B1", "B2"],
                      ids_of(recommendations.sort_by_score(tied_list))))
 
 all_tied = [
-    make_rec("B9", "Dev", 65.0),
+    make_rec("B9", "Aryan", 65.0),
     make_rec("B4", "Nikhil", 65.0),
     make_rec("B6", "Priya", 65.0),
 ]
@@ -75,7 +75,7 @@ one = [make_rec("B6", "Priya", 90.0)]
 results.append(check("Sorting a list of one gives the same list", ["B6"],
                      ids_of(recommendations.sort_by_score(one))))
 results.append(check("Top two of a list of one gives one", 1, len(recommendations.top_two(one))))
-two = [make_rec("B1", "Ishaan", 84.0), make_rec("B3", "Vikram", 76.0)]
+two = [make_rec("B1", "Ahaan", 84.0), make_rec("B3", "Vikram", 76.0)]
 results.append(check("Top two of a list of two gives both", ["B1", "B3"], ids_of(recommendations.top_two(two))))
 results.append(check("EDGE CASE: top two of an empty list gives nothing", [], recommendations.top_two([])))
 
